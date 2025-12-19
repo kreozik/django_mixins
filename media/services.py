@@ -1,0 +1,30 @@
+from media.models import Book, AudioBook, Movie
+
+
+class MediaFactory:
+    @staticmethod
+    def create_media(media_type, **kwargs):
+        creators = {
+            'book': Book,
+            'audiobook': AudioBook,
+            'movie': Movie,
+        }
+
+        media_class = creators.get(media_type)
+        if not media_class:
+            raise ValueError(f"Неизвестный тип медиа: {media_type}")
+
+        return media_class.objects.create(**kwargs)
+
+    @staticmethod
+    def get_all_media_types():
+        return ['book', 'audiobook', 'movie']
+
+    @staticmethod
+    def get_media_class(media_type):
+        creators = {
+            'book': Book,
+            'audiobook': AudioBook,
+            'movie': Movie,
+        }
+        return creators.get(media_type)
